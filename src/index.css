@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #00f0ff;
+  --color-primary-dark: #00c2cc;
+  
+  --color-bg: #ffffff;
+  --color-text: #0a0a0f;
+  --color-surface: #f8fafc;
+  --color-border: #e2e8f0;
+  
+  --color-dark-bg: #0a0a0f;
+  --color-dark-text: #ffffff;
+  --color-dark-surface: #12121a;
+  --color-dark-border: #1f1f2e;
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@layer base {
+  :root {
+    --bg-color: var(--color-bg);
+    --text-color: var(--color-text);
+    --surface-color: var(--color-surface);
+    --border-color: var(--color-border);
+  }
+
+  .dark {
+    --bg-color: var(--color-dark-bg);
+    --text-color: var(--color-dark-text);
+    --surface-color: var(--color-dark-surface);
+    --border-color: var(--color-dark-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  
+  body::selection {
+    background-color: var(--color-primary);
+    color: black;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .glass {
+    background-color: color-mix(in srgb, var(--surface-color) 60%, transparent);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+  }
+  
+  .glass-hover {
+    @apply transition-all duration-500;
+  }
+  .glass-hover:hover {
+    background-color: color-mix(in srgb, var(--surface-color) 80%, transparent);
+    border-color: color-mix(in srgb, var(--color-primary) 50%, transparent);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-blue-500;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-black font-bold px-8 py-3 rounded-full hover:scale-105 active:scale-95 transition-all duration-300 shadow-[0_0_20px_rgba(0,240,255,0.3)] hover:shadow-[0_0_30px_rgba(0,240,255,0.5)];
+  }
+
+  .section-padding {
+    @apply py-24 px-6 md:px-12 lg:px-24;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--border-color);
+  border-radius: 9999px;
+  border: 2px solid var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--color-primary) 50%, transparent);
+}
+
+/* Noise Texture Overlay */
+.noise {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.03;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.dark .noise {
+  opacity: 0.03;
+}
+
+/* Marvel Style Moments */
+.marvel-card {
+  opacity: 0;
+  transform: translateY(80px) rotate(var(--rotate, 0deg)) scale(0.9);
+  transition: all 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+  will-change: transform, opacity;
+}
+
+.marvel-card.visible {
+  opacity: 1;
+  transform: translateY(0) rotate(var(--rotate, 0deg)) scale(1);
+}
+
+.marvel-card:hover {
+  transform: scale(1.08) rotate(0deg) !important;
+  z-index: 20;
+  filter: drop-shadow(0 20px 40px rgba(0, 240, 255, 0.3));
+}
+
+.marvel-card img {
+  border: 4px solid var(--surface-color);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.dark .marvel-card img {
+  border-color: #fff;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
